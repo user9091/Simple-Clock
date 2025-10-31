@@ -56,8 +56,8 @@
 </div>
 
 <!-- Settings Modal -->
-<div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
-    <div class="bg-background-light dark:bg-background-dark rounded-lg p-6 w-full max-w-md">
+<div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-start justify-end p-4 sm:p-6 lg:p-8">
+    <div class="bg-background-light dark:bg-background-dark rounded-lg p-6 w-full max-w-md mt-12">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-xl font-bold text-slate-900 dark:text-white">Settings</h3>
             <button id="close-settings-button" class="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-full transition-colors">
@@ -110,6 +110,14 @@
                         <span class="ml-2">YYYY-MM-DD (2024-08-27)</span>
                     </label>
                 </div>
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Time Size</h4>
+                <input type="range" id="time-size-slider" min="50" max="200" value="100" class="w-full">
+            </div>
+            <div>
+                <h4 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Date Size</h4>
+                <input type="range" id="date-size-slider" min="50" max="200" value="100" class="w-full">
             </div>
         </div>
     </div>

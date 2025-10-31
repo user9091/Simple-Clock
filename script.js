@@ -12,10 +12,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeSettingsButton = document.getElementById('close-settings-button');
     const timeFormatOptions = document.getElementById('time-format-options');
     const dateFormatOptions = document.getElementById('date-format-options');
+    const timeSizeSlider = document.getElementById('time-size-slider');
+    const dateSizeSlider = document.getElementById('date-size-slider');
 
     // State
     let timeFormat = localStorage.getItem('timeFormat') || '24h-seconds';
     let dateFormat = localStorage.getItem('dateFormat') || 'full-day';
+    let timeSize = localStorage.getItem('timeSize') || '100';
+    let dateSize = localStorage.getItem('dateSize') || '100';
 
     function formatTime(date) {
         let hours = date.getHours();
@@ -90,6 +94,20 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector(`input[name="date-format"][value="${dateFormat}"]`).checked = true;
     }
 
+    function applyTimeSize(size) {
+        const baseSize = 8; // base size for text-9xl in rem
+        timeElement.style.fontSize = `${(size / 100) * baseSize}rem`;
+        timeElement.style.lineHeight = '1';
+        timeSizeSlider.value = size;
+    }
+
+    function applyDateSize(size) {
+        const baseSize = 1.875; // base size for text-3xl in rem
+        dateElement.style.fontSize = `${(size / 100) * baseSize}rem`;
+        dateElement.style.lineHeight = '1.2';
+        dateSizeSlider.value = size;
+    }
+
     // Event Listeners
     themeToggleButton.addEventListener('click', () => {
         const currentTheme = htmlElement.classList.contains('dark') ? 'light' : 'dark';
@@ -123,11 +141,24 @@ document.addEventListener('DOMContentLoaded', () => {
         updateClock();
     });
 
+    timeSizeSlider.addEventListener('input', (e) => {
+        timeSize = e.target.value;
+        localStorage.setItem('timeSize', timeSize);
+        applyTimeSize(timeSize);
+    });
+
+    dateSizeSlider.addEventListener('input', (e) => {
+        dateSize = e.target.value;
+        localStorage.setItem('dateSize', dateSize);
+        applyDateSize(dateSize);
+    });
 
     // Initial Setup
     const savedTheme = localStorage.getItem('theme') || 'dark';
     applyTheme(savedTheme);
     updateSettingsUI();
+    applyTimeSize(timeSize);
+    applyDateSize(dateSize);
     updateClock();
     setInterval(updateClock, 1000);
 });
